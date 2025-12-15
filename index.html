@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ชื่อของคุณ - Portfolio สมัยใหม่</title>
+    
+    <style>
+        /* ตั้งค่าพื้นฐาน */
+        :root {
+            --primary-color: #007BFF; /* สีน้ำเงินหลัก */
+            --secondary-color: #28a745; /* สีเขียวรอง */
+            --background-color: #f8f9fa; /* สีพื้นหลังอ่อน */
+            --text-color: #343a40; /* สีข้อความเข้ม */
+            --card-background: #ffffff; /* สีพื้นหลังการ์ด */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* ส่วนหัว (Header) และการนำทาง (Navigation) */
+        header {
+            background-color: var(--card-background);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* ส่วนเนื้อหาหลัก (Main Content) */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            margin-left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* ส่วนแนะนำตัว (Hero Section) */
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--card-background);
+            padding: 5rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            min-height: 400px;
+        }
+
+        .hero-text {
+            max-width: 60%;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #6c757d;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+
+        .hero-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ส่วนทักษะ (Skills Section) */
+        #skills .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .skill-item {
+            background-color: var(--card-background);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 150px;
+            transition: transform 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-item h4 {
+            margin-top: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        /* ส่วนโครงการ (Projects Section) */
+        #projects .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--card-background);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .project-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ส่วนท้าย (Footer) */
+        footer {
+            text-align: center;
+            padding: 1.5rem 0;
+            background-color: var(--text-color);
+            color: white;
+            margin-top: 3rem;
+        }
+
+        /* Media Queries เพื่อการตอบสนอง (Responsive Design) */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+            }
+
+            .nav-links a {
+                margin: 0 0.5rem;
+            }
+
+            #hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 3rem 1rem;
+            }
+
+            .hero-text {
+                max-width: 100%;
+                margin-bottom: 2rem;
+            }
+
+            .hero-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#hero" class="logo">P.S.</a>
+            <div class="nav-links">
+                <a href="#about">เกี่ยวกับฉัน</a>
+                <a href="#skills">ทักษะ</a>
+                <a href="#projects">โครงการ</a>
+                <a href="#contact">ติดต่อ</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-text">
+                <h1>สวัสดีครับ, ผม **[ใส่ชื่อของคุณ]**</h1>
+                <p>ผมเป็น [ตำแหน่งของคุณ เช่น Web Developer, Graphic Designer, นักการตลาด] ที่หลงใหลในการสร้างสรรค์และแก้ไขปัญหาด้วยเทคโนโลยี</p>
+                <a href="#projects" class="cta-button" id="cta-btn">ดูโครงการล่าสุดของผม</a>
+            </div>
+            <img src="https://via.placeholder.com/250/007BFF/FFFFFF?text=Your+Photo" alt="รูปภาพของคุณ" class="hero-image">
+        </section>
+
+        <section id="about" style="background-color: var(--card-background); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); padding: 3rem;">
+            <h2>เกี่ยวกับฉัน</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto;">[ใส่รายละเอียดเกี่ยวกับประวัติ, ความสนใจ, ปรัชญาการทำงานของคุณที่นี่] ผมมีประสบการณ์ในการทำงาน [X] ปี ในด้าน [Y] และเชื่อมั่นในการเรียนรู้สิ่งใหม่ๆ เพื่อพัฒนาตัวเองอยู่เสมอ</p>
+        </section>
+
+        <section id="skills">
+            <h2>ทักษะ</h2>
+            <div class="skill-list">
+                <div class="skill-item">
+                    <h4>HTML5 & CSS3</h4>
+                    <p>การสร้างโครงสร้างและสไตล์ที่ทันสมัย</p>
+                </div>
+                <div class="skill-item">
+                    <h4>JavaScript</h4>
+                    <p>การใช้งาน ES6+ เพื่อสร้างการโต้ตอบ</p>
+                </div>
+                <div class="skill-item">
+                    <h4>[ทักษะที่ 3]</h4>
+                    <p>[คำอธิบายทักษะที่ 3]</p>
+                </div>
+                <div class="skill-item">
+                    <h4>[ทักษะที่ 4]</h4>
+                    <p>[คำอธิบายทักษะที่ 4]</p>
+                </div>
+                </div>
+        </section>
+
+        <section id="projects">
+            <h2>โครงการ</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x200/28a745/FFFFFF?text=Project+1" alt="โครงการ 1">
+                    <div class="project-info">
+                        <h3>โครงการแรก: [ชื่อโครงการ]</h3>
+                        <p>อธิบายสั้นๆ เกี่ยวกับโครงการนี้และเทคโนโลยีที่ใช้ (เช่น React, Node.js)</p>
+                        <a href="#" target="_blank">ดูโครงการ</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x200/007BFF/FFFFFF?text=Project+2" alt="โครงการ 2">
+                    <div class="project-info">
+                        <h3>โครงการที่สอง: [ชื่อโครงการ]</h3>
+                        <p>อธิบายสั้นๆ เกี่ยวกับโครงการนี้และเทคโนโลยีที่ใช้ (เช่น Figma, Photoshop)</p>
+                        <a href="#" target="_blank">ดูโครงการ</a>
+                    </div>
+                </div>
+                </div>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ชื่อของคุณ - Portfolio สมัยใหม่</title>
+    
+    <style>
+        /* ตั้งค่าพื้นฐาน */
+        :root {
+            --primary-color: #007BFF; /* สีน้ำเงินหลัก */
+            --secondary-color: #28a745; /* สีเขียวรอง */
+            --background-color: #f8f9fa; /* สีพื้นหลังอ่อน */
+            --text-color: #343a40; /* สีข้อความเข้ม */
+            --card-background: #ffffff; /* สีพื้นหลังการ์ด */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* ส่วนหัว (Header) และการนำทาง (Navigation) */
+        header {
+            background-color: var(--card-background);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* ส่วนเนื้อหาหลัก (Main Content) */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            margin-left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* ส่วนแนะนำตัว (Hero Section) */
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--card-background);
+            padding: 5rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            min-height: 400px;
+        }
+
+        .hero-text {
+            max-width: 60%;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #6c757d;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+
+        .hero-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ส่วนทักษะ (Skills Section) */
+        #skills .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .skill-item {
+            background-color: var(--card-background);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 150px;
+            transition: transform 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-item h4 {
+            margin-top: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        /* ส่วนโครงการ (Projects Section) */
+        #projects .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--card-background);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .project-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ส่วนท้าย (Footer) */
+        footer {
+            text-align: center;
+            padding: 1.5rem 0;
+            background-color: var(--text-color);
+            color: white;
+            margin-top: 3rem;
+        }
+
+        /* Media Queries เพื่อการตอบสนอง (Responsive Design) */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+            }
+
+            .nav-links a {
+                margin: 0 0.5rem;
+            }
+
+            #hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 3rem 1rem;
+            }
+
+            .hero-text {
+                max-width: 100%;
+                margin-bottom: 2rem;
+            }
+
+                width: 200px;
+                height: 200px;
+            }
+            }
+        }
+                <a href="#skills">ทักษะ</a>
+            </div>
+            <img src="https://via.placeholder.com/250/007BFF/FFFFFF?text=Your+Photo" alt="รูปภาพของคุณ" class="hero-image">
+        </section>
+
+        <section id="about" style="background-color: var(--card-background); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); padding: 3rem;">
+            <h2>เกี่ยวกับฉัน</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto;">[ใส่รายละเอียดเกี่ยวกับประวัติ, ความสนใจ, ปรัชญาการทำงานของคุณที่นี่] ผมมีประสบการณ์ในการทำงาน [X] ปี ในด้าน [Y] และเชื่อมั่นในการเรียนรู้สิ่งใหม่ๆ เพื่อพัฒนาตัวเองอยู่เสมอ</p>
+        </section>
+
+        <section id="skills">
+            <h2>ทักษะ</h2>
+            <div class="skill-list">
+                <div class="skill-item">
+                    <h4>HTML5 & CSS3</h4>
+                    <p>การสร้างโครงสร้างและสไตล์ที่ทันสมัย</p>
+                </div>
+                <div class="skill-item">
+                    <h4>JavaScript</h4>
+                    <p>การใช้งาน ES6+ เพื่อสร้างการโต้ตอบ</p>
+                </div>
+                <div class="skill-item">
+                    <h4>[ทักษะที่ 3]</h4>
+                    <p>[คำอธิบายทักษะที่ 3]</p>
+                </div>
+                <div class="skill-item">
+                    <h4>[ทักษะที่ 4]</h4>
+                    <p>[คำอธิบายทักษะที่ 4]</p>
+                </div>
+                </div>
+        </section>
+
+                </div>
+                </div>
+        </section>
+            <p>หากคุณสนใจที่จะร่วมงาน หรือมีข้อสงสัยใดๆ สามารถติดต่อผมได้ที่:</p>
+            <p>อีเมล: <a href="mailto:your_email@example.com" style="color: var(--primary-color);">**your_email@example.com**</a></p>
+            <p>LinkedIn: <a href="#" target="_blank" style="color: var(--primary-color);">**[Your LinkedIn Profile]**</a></p>
+        </section>
+
+    </main>
+
+    <footer>
+        &copy; 2025 [ชื่อของคุณ]. สงวนลิขสิทธิ์.
+    </footer>
+
+    <script>
+        // DOM Manipulation / Interaction
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const ctaButton = document.getElementById('cta-btn');
+            const body = document.body;
+
+            // ตัวอย่าง: การเพิ่ม Event Listener ให้กับปุ่ม CTA
+            ctaButton.addEventListener('click', () => {
+
+        <section id="contact" style="background-color: var(--card-background); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); padding: 3rem; text-align: center;">
+            <h2>ติดต่อ</h2>
+                console.log('ปุ่ม CTA ถูกคลิก!');
+                
+                // ตัวอย่าง: การเปลี่ยนสีปุ่มเมื่อคลิก (เพื่อแสดงว่า JS ทำงาน)
+                ctaButton.style.backgroundColor = 'var(--secondary-color)';
+                
+        <section id="projects">
+                        <a href="#" target="_blank">ดูโครงการ</a>
+                    </div>
+                // ตัวอย่าง: การเพิ่มคลาส CSS เพื่อเปลี่ยนสีพื้นหลังชั่วคราว
+                body.classList.add('flash-background');
+                setTimeout(() => {
+            <h2>โครงการ</h2>
+                        <h3>โครงการที่สอง: [ชื่อโครงการ]</h3>
+                        <p>อธิบายสั้นๆ เกี่ยวกับโครงการนี้และเทคโนโลยีที่ใช้ (เช่น Figma, Photoshop)</p>
+                    body.classList.remove('flash-background');
+                }, 500); // เอาคลาสออกหลังจาก 0.5 วินาที
+            });
+            
+            // เพิ่ม CSS rule สำหรับ flash-background ด้วย JS (หากต้องการ)
+                        <a href="#" target="_blank">ดูโครงการ</a>
+                    <img src="https://via.placeholder.com/400x200/007BFF/FFFFFF?text=Project+2" alt="โครงการ 2">
+                    <div class="project-info">
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .flash-background {
+                    transition: background-color 0.5s;
+                    </div>
+                </div>
+                <div class="project-card">
+                    background-color: #ffeeba !important; /* สีเตือนชั่วคราว */
+                }
+            `;
+            document.head.appendChild(style);
+
+            // ตัวอย่าง: Smooth Scrolling สำหรับเมนู
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            <div class="project-grid">
+                <div class="project-card">
+                        <p>อธิบายสั้นๆ เกี่ยวกับโครงการนี้และเทคโนโลยีที่ใช้ (เช่น React, Node.js)</p>
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    <img src="https://via.placeholder.com/400x200/28a745/FFFFFF?text=Project+1" alt="โครงการ 1">
+                    <div class="project-info">
+                        <h3>โครงการแรก: [ชื่อโครงการ]</h3>
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>        </nav>
+    </header>
+                <a href="#projects" class="cta-button" id="cta-btn">ดูโครงการล่าสุดของผม</a>
+            <div class="hero-text">
+                <h1>สวัสดีครับ, ผม **[ใส่ชื่อของคุณ]**</h1>
+                <p>ผมเป็น [ตำแหน่งของคุณ เช่น Web Developer, Graphic Designer, นักการตลาด] ที่หลงใหลในการสร้างสรรค์และแก้ไขปัญหาด้วยเทคโนโลยี</p>
+
+    <main>
+        <section id="hero">
+                <a href="#projects">โครงการ</a>
+                <a href="#contact">ติดต่อ</a>
+            </div>
+            <a href="#hero" class="logo">P.S.</a>
+            <div class="nav-links">
+                <a href="#about">เกี่ยวกับฉัน</a>
+
+    <header>
+        <nav>
+    </style>
+</head>
+<body>
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+
